@@ -1,0 +1,19 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.layout__main {
+  flex: 1;
+}
+
+.layout__main > *:first-child {
+  margin-top: 48px;
+}
+
+@media (max-width: 960px) {
+  .layout__main > *:first-child {
+    margin-top: 24px;
+  }
+}
