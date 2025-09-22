@@ -1,0 +1,243 @@
+.landing {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.hero {
+  padding-top: 80px;
+  padding-bottom: 48px;
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 48px;
+}
+
+.hero__copy h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(38px, 5vw, 64px);
+  margin: 16px 0;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.hero__copy p {
+  font-size: 18px;
+  color: var(--color-muted);
+  max-width: 520px;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(44, 183, 167, 0.12);
+  color: var(--color-accent);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.hero__points {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 12px;
+  color: var(--color-muted);
+}
+
+.hero__points li::before {
+  content: '•';
+  color: var(--color-accent);
+  font-weight: 700;
+  display: inline-block;
+  width: 18px;
+}
+
+.hero__visual {
+  position: relative;
+  min-height: 320px;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(44, 183, 167, 0.28), transparent 55%),
+    radial-gradient(circle at 70% 80%, rgba(11, 61, 145, 0.4), transparent 60%);
+  border-radius: 40px;
+  filter: blur(0);
+}
+
+.hero__stat-card {
+  position: absolute;
+  right: 32px;
+  top: 32px;
+  background: var(--color-background);
+  border-radius: 24px;
+  padding: 24px;
+  width: 220px;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 8px;
+}
+
+.hero__stat-card--accent {
+  top: auto;
+  bottom: 32px;
+  left: 16px;
+  right: auto;
+  background: linear-gradient(135deg, rgba(11, 61, 145, 0.95), rgba(44, 183, 167, 0.95));
+  color: #ffffff;
+}
+
+.hero__stat-label {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.hero__stat-value {
+  font-size: 28px;
+}
+
+.landing__feature-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.landing__feature {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.landing__feature-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: rgba(11, 61, 145, 0.08);
+}
+
+.landing__feature h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.landing__feature p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.landing__testimonials {
+  background: linear-gradient(135deg, rgba(11, 61, 145, 0.08), rgba(44, 183, 167, 0.08));
+}
+
+.landing__testimonial-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.landing__testimonial {
+  display: grid;
+  gap: 18px;
+}
+
+.landing__testimonial blockquote {
+  margin: 0;
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+.landing__testimonial figcaption {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.landing__cta {
+  padding-bottom: 120px;
+}
+
+.landing__cta-card {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  padding: 48px;
+  border-radius: 32px;
+  background: var(--color-background);
+  box-shadow: var(--shadow-soft);
+}
+
+.landing__cta-card h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  margin-top: 0;
+}
+
+.landing__cta-card p {
+  color: var(--color-muted);
+}
+
+.landing__cta-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 960px) {
+  .hero__content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__visual {
+    min-height: 260px;
+  }
+
+  .hero__stat-card {
+    position: relative;
+    inset: 0;
+    margin-top: 16px;
+  }
+
+  .hero__stat-card--accent {
+    margin-top: 12px;
+  }
+
+  .landing__cta-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .landing__cta-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 48px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .landing__cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
